@@ -1197,6 +1197,40 @@ paths:
         '406':
           $ref: '#/components/responses/ErroNegocio'
 
+  /v1/requisicoes/{requisicao}/fluxo:
+    get:
+      tags: [Requisições]
+      summary: Etapas do fluxo
+      description: |
+        Retorna a árvore de etapas do fluxo da requisição (mesmo conteúdo da aba "Fluxo" do /atendimento).
+        Cada registro é uma requisição do fluxo; as etapas filhas vêm aninhadas em `Filhos`.
+        `_metadata.FluxoId` traz o id do fluxo (null se a requisição não pertence a um fluxo, caso em que `records` é vazio).
+      operationId: fluxoRequisicao
+      x-source-controller: RequisicoesController.FluxoRequisicao
+      parameters:
+        - $ref: '#/components/parameters/RequisicaoId'
+      responses:
+        '200':
+          description: Etapas do fluxo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _metadata:
+                    type: object
+                    properties:
+                      FluxoId:
+                        type: [integer, 'null']
+                  records:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/EtapaFluxo'
+        '406':
+          $ref: '#/components/responses/ErroNegocio'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+
   /v1/requisicoes/{requisicao}/pesquisasatisfacao:
     get:
       tags: [Requisições]
@@ -3468,6 +3502,34 @@ components:
             properties:
               IdRequisicaoAberta:
                 type: string
+
+    EtapaFluxo:
+      type: object
+      description: Etapa (requisição) do fluxo, com as etapas filhas aninhadas em `Filhos`.
+      properties:
+        RequisicaoId: { type: integer }
+        RequisicaoIdPai: { type: [integer, 'null'] }
+        FormularioId: { type: integer }
+        Fluxoid: { type: integer }
+        Nivel: { type: integer }
+        DescricaoTitulo: { type: string }
+        DescricaoAtividadeCompleta: { type: string }
+        DescricaoRotina: { type: string }
+        NomeSolicitado: { type: string }
+        NomeStatus: { type: string }
+        ReqStatus: { type: string, description: '"Aberta" ou encerrada' }
+        CdTpVinculo: { type: string }
+        DataInicio: { type: string, format: date-time }
+        DataFim: { type: string, format: date-time }
+        DataFimReal: { type: [string, 'null'], format: date-time }
+        ContaSLA: { type: boolean }
+        PercentualSla: { type: integer }
+        FlagSLAAmigavel: { type: string }
+        TemAcesso: { type: boolean }
+        Filhos:
+          type: array
+          items:
+            $ref: '#/components/schemas/EtapaFluxo'
 
     RequisicaoListItem:
       type: object

@@ -582,6 +582,37 @@
                     "response": []
                 },
                 {
+                    "name": "Etapas do Fluxo",
+                    "request": {
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{bearerToken}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/v1/requisicoes/:requisicao/fluxo",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["v1", "requisicoes", ":requisicao", "fluxo"],
+                            "variable": [
+                                {
+                                    "key": "requisicao",
+                                    "value": "12345",
+                                    "description": "ID da requisição"
+                                }
+                            ]
+                        },
+                        "description": "Árvore de etapas do fluxo da requisição (mesmo conteúdo da aba Fluxo do /atendimento). records[]: etapas raiz, com as filhas em Filhos. _metadata.FluxoId traz o id do fluxo; requisição sem fluxo devolve records vazio. Requisição inexistente ou sem acesso: 406 em texto puro."
+                    },
+                    "response": []
+                },
+                {
                     "name": "Listar Ações",
                     "request": {
                         "auth": {
